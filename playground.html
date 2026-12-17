@@ -80,6 +80,8 @@
         <div class="pg-panel">
           <div class="pg-panel-head">
             <span class="title">output</span>
+            <button class="btn ghost small" id="pg-tab-console" style="margin-left:8px;font-weight:700">Console</button>
+            <button class="btn ghost small" id="pg-tab-preview">Preview <span id="pg-preview-badge" style="display:none;margin-left:4px;padding:1px 6px;border-radius:999px;background:#3b82f6;color:#fff;font-size:10px">0</span></button>
             <span class="spacer"></span>
             <button class="btn ghost small" id="pg-clear">Clear</button>
             <button class="btn ghost small" id="pg-share">Copy share link</button>
@@ -89,6 +91,9 @@
             </button>
           </div>
           <pre class="pg-output" id="xpp-output"><span class="o-dim">output appears here — press Run (or Ctrl/Cmd + Enter)</span></pre>
+          <div id="xpp-preview" style="display:none;min-height:360px;max-height:540px;overflow:auto;padding:16px;background:#070b14;border-top:1px solid var(--border)">
+            <span class="o-dim">Visual output from GraphiX, Xplotlib, XGUI, XWview, and Xanmin8 appears here.</span>
+          </div>
           <div class="pg-status" id="pg-status">
             <span class="led" id="pg-status-led"></span>
             <span id="pg-status-text">idle</span>
@@ -155,6 +160,7 @@
 
   <script src="assets/js/highlight.js"></script>
   <script src="assets/js/xpp-interpreter.js"></script>
+  <script src="assets/js/xpp-stdlibs.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/playground.js"></script>
 </body>

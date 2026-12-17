@@ -637,7 +637,11 @@
       this.maxOps = opts.maxOps || 50000000;
       this.ops = 0;
       this.startTime = Date.now();
+      this.visuals = [];
       this._initBuiltins();
+      if (typeof XPP !== 'undefined' && typeof XPP._stdlibInit === 'function') {
+        XPP._stdlibInit(this);
+      }
     }
 
     /* ---- helpers ---- */
@@ -1376,10 +1380,10 @@
     });
     const t0 = Date.now();
     const code = interp.run(src);
-    return { exitCode: code, stdout: outBuf, stderr: errBuf, ms: Date.now() - t0 };
+    return { exitCode: code, stdout: outBuf, stderr: errBuf, ms: Date.now() - t0, visuals: interp.visuals, files: interp.files };
   }
 
-  const XPP = { run, parse, Interp, XError, XFloat, XDict, XFn, NIL, display, truthy, fmtDouble };
+  const XPP = { run, parse, Interp, XError, XFloat, XDict, XFn, XBuiltin, NIL, display, truthy, fmtDouble, isNum, num, isInt };
   if (typeof module !== 'undefined' && module.exports) module.exports = XPP;
   root.XPP = XPP;
 })(typeof self !== 'undefined' ? self : globalThis);

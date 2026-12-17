@@ -20,6 +20,35 @@
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  function ansiToHtml(s) {
+    const map = {
+      '1': 'font-weight:700',
+      '2': 'opacity:0.65',
+      '4': 'text-decoration:underline',
+      '31': 'color:#fb7185',
+      '32': 'color:#34d399',
+      '33': 'color:#fbbf24',
+      '34': 'color:#60a5fa',
+      '35': 'color:#c084fc',
+      '36': 'color:#22d3ee',
+    };
+    let open = 0;
+    const escaped = escapeHtml(s);
+    const out = escaped.replace(/\x1b\[(\d+)m/g, function (_, code) {
+      if (code === '0') {
+        const close = '</span>'.repeat(open);
+        open = 0;
+        return close;
+      }
+      if (map[code]) {
+        open++;
+        return '<span style="' + map[code] + '">';
+      }
+      return '';
+    });
+    return out + '</span>'.repeat(open);
+  }
+
   /* -------------------------------------------------------------- examples */
 
   const EXAMPLES = {
@@ -424,7 +453,50 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
 ',
       input: '',
     },
+    'xgui_live_preview': {
+      label: 'XGUI Interactive Desktop/Web UI [ZITR]',
+      code: 'RNM = ZITR
+use XGUI
+
+win = XGUI.window("X++ Dashboard")
+win.add(XGUI.heading("X++ v0.5.0 Control Panel"))
+win.add(XGUI.card("System Status", XGUI.badge("ONLINE") + " " + XGUI.label("All 35 stdlibs active in browser.")))
+win.add(XGUI.progress(85, 100))
+win.add(XGUI.button("Run Diagnostics", "alert(\'X++ Diagnostics OK!\')"))
+win.show()
+',
+      input: '',
+    },
+    'graphix_visual_canvas': {
+      label: 'GraphiX Live SVG Canvas [ZITR]',
+      code: 'RNM = ZITR
+use GraphiX
+
+c = GraphiX.create_canvas(520, 300, "Cosmic Scene")
+GraphiX.rect(c, 30, 30, 180, 110, "#3b82f6")
+GraphiX.circle(c, 320, 150, 75, "#ec4899")
+GraphiX.line(c, 20, 260, 500, 260, "#22d3ee")
+GraphiX.text("X++ GraphiX", 45, 92, "#ffffff")
+GraphiX.show(c)
+',
+      input: '',
+    },
+    'xplotlib_visual_chart': {
+      label: 'Xplotlib Live Chart + ASCII [ZITR]',
+      code: 'RNM = ZITR
+use Xplotlib
+
+Xplotlib.figure()
+Xplotlib.title("Quadratic Growth")
+Xplotlib.plot([0, 1, 2, 3, 4, 5], [0, 1, 4, 9, 16, 25])
+Xplotlib.scatter([0, 1, 2, 3, 4, 5], [0, 1, 4, 9, 16, 25])
+Xplotlib.show()
+',
+      input: '',
+    },
   };
+
+  const DEFAULT_EXAMPLE_KEY = '001_mathx_basics';
 
   /* ---------------------------------------------------------------- setup */
 
@@ -436,6 +508,10 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
     const highlight = $('#xpp-highlight');
     const gutter = $('#xpp-gutter');
     const output = $('#xpp-output');
+    const preview = $('#xpp-preview');
+    const tabConsole = $('#pg-tab-console');
+    const tabPreview = $('#pg-tab-preview');
+    const previewBadge = $('#pg-preview-badge');
     const inputBox = $('#xpp-input');
     const runBtn = $('#pg-run');
     const shareBtn = $('#pg-share');
@@ -447,6 +523,16 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
     const statusText = $('#pg-status-text');
     const statusMs = $('#pg-status-ms');
 
+    function switchTab(which) {
+      const showPrev = which === 'preview';
+      output.style.display = showPrev ? 'none' : 'block';
+      preview.style.display = showPrev ? 'block' : 'none';
+      if (tabConsole) tabConsole.style.fontWeight = showPrev ? '400' : '700';
+      if (tabPreview) tabPreview.style.fontWeight = showPrev ? '700' : '400';
+    }
+    if (tabConsole) tabConsole.addEventListener('click', () => switchTab('console'));
+    if (tabPreview) tabPreview.addEventListener('click', () => switchTab('preview'));
+
     /* ---------------------------------------------------- state restore */
 
     let suppressSave = false;
@@ -454,10 +540,10 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
       const savedCode = localStorage.getItem('xpp-pg-code');
       const savedIn = localStorage.getItem('xpp-pg-input');
       if (savedCode !== null) editor.value = savedCode;
-      else editor.value = EXAMPLES.fib.code;
+      else editor.value = EXAMPLES[DEFAULT_EXAMPLE_KEY].code;
       if (savedIn !== null) inputBox.value = savedIn;
     } catch (e) {
-      editor.value = EXAMPLES.fib.code;
+      editor.value = EXAMPLES[DEFAULT_EXAMPLE_KEY].code;
     }
 
     // deep link: #code=<base64url>
@@ -569,10 +655,45 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
           const ms = Math.max(1, Math.round(performance.now() - t0));
 
           const html = [];
-          if (r.stdout) html.push(escapeHtml(r.stdout));
+          if (r.stdout) html.push(ansiToHtml(r.stdout));
           if (r.stderr) html.push('<span class="o-err">' + escapeHtml(r.stderr.trim()) + '</span>');
           if (!r.stdout && !r.stderr) html.push('<span class="o-dim">(no output)</span>');
           output.innerHTML = html.join('\n');
+
+          const visuals = Array.isArray(r.visuals) ? r.visuals : [];
+          if (preview && previewBadge) {
+            if (visuals.length > 0) {
+              previewBadge.textContent = String(visuals.length);
+              previewBadge.style.display = 'inline-block';
+              preview.innerHTML = '';
+              visuals.forEach(function (v) {
+                const card = document.createElement('div');
+                card.style.cssText = 'margin-bottom:16px;border:1px solid #1e293b;border-radius:12px;overflow:hidden;background:#0b1120;';
+                const hdr = document.createElement('div');
+                hdr.style.cssText = 'padding:8px 12px;background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:600;';
+                hdr.textContent = v.title || 'Preview';
+                card.appendChild(hdr);
+                const body = document.createElement('div');
+                body.style.cssText = 'padding:12px;';
+                if (v.type === 'svg') {
+                  body.innerHTML = v.content;
+                } else {
+                  const ifr = document.createElement('iframe');
+                  ifr.setAttribute('sandbox', 'allow-scripts');
+                  ifr.style.cssText = 'width:100%;height:320px;border:none;border-radius:8px;background:#0f172a;';
+                  ifr.srcdoc = v.content;
+                  body.appendChild(ifr);
+                }
+                card.appendChild(body);
+                preview.appendChild(card);
+              });
+              switchTab('preview');
+            } else {
+              previewBadge.style.display = 'none';
+              preview.innerHTML = '<span class="o-dim">Visual output from GraphiX, Xplotlib, XGUI, XWview, and Xanmin8 appears here.</span>';
+              switchTab('console');
+            }
+          }
 
           if (r.exitCode === 0) setStatus('ok', 'exited 0', ms + ' ms');
           else setStatus('err', 'exited ' + r.exitCode, ms + ' ms');
@@ -610,7 +731,7 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
     });
 
     resetBtn.addEventListener('click', function () {
-      editor.value = EXAMPLES.fib.code;
+      editor.value = EXAMPLES[DEFAULT_EXAMPLE_KEY].code;
       inputBox.value = '';
       render();
       saveState();
@@ -618,6 +739,9 @@ out TerminX.bold("=== Full-Stack Pipeline Complete ===")
 
     clearBtn.addEventListener('click', function () {
       output.innerHTML = '<span class="o-dim">(cleared)</span>';
+      if (preview) preview.innerHTML = '<span class="o-dim">Visual output from GraphiX, Xplotlib, XGUI, XWview, and Xanmin8 appears here.</span>';
+      if (previewBadge) previewBadge.style.display = 'none';
+      switchTab('console');
       setStatus('', 'idle', '');
     });
 
