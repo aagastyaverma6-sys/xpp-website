@@ -301,8 +301,8 @@
       if (window.XPPHL) highlight.innerHTML = window.XPPHL.highlight(code) + '\n';
       const lines = code.split('\n').length;
       let g = '';
-      for (let i = 1; i <= lines; i++) g += i + '\n';
-      gutter.textContent = g;
+      for (let i = 1; i <= lines; i++) g += '<span style="display:block">' + i + '</span>';
+      gutter.innerHTML = g;
       updateCursor();
     }
 
