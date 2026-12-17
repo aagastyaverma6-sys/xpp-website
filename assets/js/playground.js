@@ -54,444 +54,132 @@
   const EXAMPLES = {
     '001_mathx_basics': {
       label: 'mathX Core Operations [XITR]',
-      code: 'RNM = XITR
-use mathX
-
-out "=== mathX Basics ==="
-val = mathX.sqrt(256)
-out "sqrt(256) =", val
-
-hypot = mathX.sqrt(mathX.pow(3, 2) + mathX.pow(4, 2))
-out "hypotenuse 3-4-5 =", hypot
-
-out "pi =", mathX.pi
-out "e  =", mathX.e
-out "log(e) =", mathX.log(mathX.e)
-',
+      code: "RNM = XITR\nuse mathX\n\nout \"=== mathX Basics ===\"\nval = mathX.sqrt(256)\nout \"sqrt(256) =\", val\n\nhypot = mathX.sqrt(mathX.pow(3, 2) + mathX.pow(4, 2))\nout \"hypotenuse 3-4-5 =\", hypot\n\nout \"pi =\", mathX.pi\nout \"e  =\", mathX.e\nout \"log(e) =\", mathX.log(mathX.e)\n",
       input: '',
     },
     '005_xnum_vector_math': {
       label: 'Xnum Vector Operations [XITR]',
-      code: 'RNM = XITR
-use Xnum
-
-v1 = [1.0, 2.0, 3.0]
-v2 = [4.0, 5.0, 6.0]
-
-dp = Xnum.dot(v1, v2)
-out "Dot Product v1 . v2 =", dp
-
-n1 = Xnum.norm(v1)
-out "Norm of v1 =", n1
-
-cp = Xnum.cross(v1, v2)
-out "Cross Product v1 x v2 =", cp
-',
+      code: "RNM = XITR\nuse Xnum\n\nv1 = [1.0, 2.0, 3.0]\nv2 = [4.0, 5.0, 6.0]\n\ndp = Xnum.dot(v1, v2)\nout \"Dot Product v1 . v2 =\", dp\n\nn1 = Xnum.norm(v1)\nout \"Norm of v1 =\", n1\n\ncp = Xnum.cross(v1, v2)\nout \"Cross Product v1 x v2 =\", cp\n",
       input: '',
     },
     '008_xlin_determinants': {
       label: 'Xlin Matrix Determinants [ZITR]',
-      code: 'RNM = ZITR
-use Xlin
-
-m2 = [[4, 7], [2, 6]]
-det2 = Xlin.det(m2)
-out "Det 2x2 [[4,7],[2,6]] =", det2
-
-m3 = [[1, 2, 3], [0, 1, 4], [5, 6, 0]]
-det3 = Xlin.det(m3)
-out "Det 3x3 =", det3
-tr = Xlin.trace(m3)
-out "Trace 3x3 =", tr
-',
+      code: "RNM = ZITR\nuse Xlin\n\nm2 = [[4, 7], [2, 6]]\ndet2 = Xlin.det(m2)\nout \"Det 2x2 [[4,7],[2,6]] =\", det2\n\nm3 = [[1, 2, 3], [0, 1, 4], [5, 6, 0]]\ndet3 = Xlin.det(m3)\nout \"Det 3x3 =\", det3\ntr = Xlin.trace(m3)\nout \"Trace 3x3 =\", tr\n",
       input: '',
     },
     '011_xcas_symbolic_diff': {
       label: 'XCAS Symbolic Differentiation [XITR]',
-      code: 'RNM = XITR
-use XCAS
-
-expr1 = "x^3 + 4*x^2 - 5*x + 7"
-d1 = XCAS.diff(expr1, "x")
-out "d/dx (" + expr1 + ") ="
-out "  ->", d1
-
-expr2 = "sin(x) + cos(x)"
-d2 = XCAS.diff(expr2, "x")
-out "d/dx (" + expr2 + ") ="
-out "  ->", d2
-',
+      code: "RNM = XITR\nuse XCAS\n\nexpr1 = \"x^3 + 4*x^2 - 5*x + 7\"\nd1 = XCAS.diff(expr1, \"x\")\nout \"d/dx (\" + expr1 + \") =\"\nout \"  ->\", d1\n\nexpr2 = \"sin(x) + cos(x)\"\nd2 = XCAS.diff(expr2, \"x\")\nout \"d/dx (\" + expr2 + \") =\"\nout \"  ->\", d2\n",
       input: '',
     },
     '014_xcalculus_derivative': {
       label: 'XCalculus Numerical Derivatives [XCOM]',
-      code: 'RNM = XCOM
-use XCalculus
-
-fn f(x):
-  return x * x * x
-end
-
-df = XCalculus.derivative(f, 2.0)
-out "f(x) = x^3 at x=2"
-out "f\'(2)  approx =", df
-out "Exact is 3*2^2 = 12.0"
-',
+      code: "RNM = XCOM\nuse XCalculus\n\nfn f(x):\n  return x * x * x\nend\n\ndf = XCalculus.derivative(f, 2.0)\nout \"f(x) = x^3 at x=2\"\nout \"f'(2)  approx =\", df\nout \"Exact is 3*2^2 = 12.0\"\n",
       input: '',
     },
     '018_xsci_numerical_quad': {
       label: 'Xsci Quadrature Integration [XITR]',
-      code: 'RNM = XITR
-use Xsci
-
-fn integrand(x):
-  return x * x + 2.0 * x
-end
-
-res = Xsci.quad(integrand, 0.0, 2.0)
-out "=== Xsci Adaptive Quad ==="
-out "Integral value:", res["value"]
-out "Estimated err :", res["error"]
-',
+      code: "RNM = XITR\nuse Xsci\n\nfn integrand(x):\n  return x * x + 2.0 * x\nend\n\nres = Xsci.quad(integrand, 0.0, 2.0)\nout \"=== Xsci Adaptive Quad ===\"\nout \"Integral value:\", res[\"value\"]\nout \"Estimated err :\", res[\"error\"]\n",
       input: '',
     },
     '022_xplotlib_ascii_graph': {
       label: 'Xplotlib Terminal ASCII Graph [ZITR]',
-      code: 'RNM = ZITR
-use Xplotlib
-
-data = [1.0, 4.0, 9.0, 16.0, 25.0, 16.0, 9.0, 4.0, 1.0]
-out "=== Xplotlib Terminal Graph ==="
-chart = Xplotlib.render_ascii(data, 20, 8)
-out chart
-',
+      code: "RNM = ZITR\nuse Xplotlib\n\ndata = [1.0, 4.0, 9.0, 16.0, 25.0, 16.0, 9.0, 4.0, 1.0]\nout \"=== Xplotlib Terminal Graph ===\"\nchart = Xplotlib.render_ascii(data, 20, 8)\nout chart\n",
       input: '',
     },
     '026_math_physics_projectile': {
       label: 'Combo: Projectile Simulation [ZITR]',
-      code: 'RNM = ZITR
-use mathX
-use Xnum
-
-v0 = 50.0
-angle = 45.0 * (mathX.pi / 180.0)
-g = 9.81
-
-t_flight = (2.0 * v0 * mathX.sin(angle)) / g
-r_max = (v0 * v0 * mathX.sin(2.0 * angle)) / g
-h_max = (v0 * v0 * mathX.pow(mathX.sin(angle), 2)) / (2.0 * g)
-
-out "=== Ballistic Projectile Simulation ==="
-out "Initial Velocity :", v0, "m/s"
-out "Launch Angle     : 45 degrees"
-out "Time of Flight   :", t_flight, "s"
-out "Maximum Range    :", r_max, "m"
-out "Peak Height      :", h_max, "m"
-',
+      code: "RNM = ZITR\nuse mathX\nuse Xnum\n\nv0 = 50.0\nangle = 45.0 * (mathX.pi / 180.0)\ng = 9.81\n\nt_flight = (2.0 * v0 * mathX.sin(angle)) / g\nr_max = (v0 * v0 * mathX.sin(2.0 * angle)) / g\nh_max = (v0 * v0 * mathX.pow(mathX.sin(angle), 2)) / (2.0 * g)\n\nout \"=== Ballistic Projectile Simulation ===\"\nout \"Initial Velocity :\", v0, \"m/s\"\nout \"Launch Angle     : 45 degrees\"\nout \"Time of Flight   :\", t_flight, \"s\"\nout \"Maximum Range    :\", r_max, \"m\"\nout \"Peak Height      :\", h_max, \"m\"\n",
       input: '',
     },
     '030_scrapex_html_parse': {
       label: 'ScrapeX HTML Parsing [XITR]',
-      code: 'RNM = XITR
-use ScrapeX
-
-html = "<html><body><h1>Welcome to X++</h1><p class=\'intro\'>The future of coding.</p></body></html>"
-doc = ScrapeX.parse(html)
-out "Parsed HTML Document:", doc["tag"]
-
-h1_node = ScrapeX.select_one(doc, "h1")
-out "H1 Heading:", ScrapeX.get_text(h1_node)
-
-p_node = ScrapeX.select_one(doc, "p.intro")
-out "Intro Paragraph:", ScrapeX.get_text(p_node)
-',
+      code: "RNM = XITR\nuse ScrapeX\n\nhtml = \"<html><body><h1>Welcome to X++</h1><p class='intro'>The future of coding.</p></body></html>\"\ndoc = ScrapeX.parse(html)\nout \"Parsed HTML Document:\", doc[\"tag\"]\n\nh1_node = ScrapeX.select_one(doc, \"h1\")\nout \"H1 Heading:\", ScrapeX.get_text(h1_node)\n\np_node = ScrapeX.select_one(doc, \"p.intro\")\nout \"Intro Paragraph:\", ScrapeX.get_text(p_node)\n",
       input: '',
     },
     '033_xweb_simple_page': {
       label: 'XWeb HTML5 Page Generator [ZITR]',
-      code: 'RNM = ZITR
-use XWeb
-
-title = "My X++ Web App"
-body = "<h1>Hello from X++</h1><p>Running under standard RNM.</p>"
-page = XWeb.page(title, body)
-out "=== Generated HTML Document ==="
-out page
-',
+      code: "RNM = ZITR\nuse XWeb\n\ntitle = \"My X++ Web App\"\nbody = \"<h1>Hello from X++</h1><p>Running under standard RNM.</p>\"\npage = XWeb.page(title, body)\nout \"=== Generated HTML Document ===\"\nout page\n",
       input: '',
     },
     '046_graphix_primitives': {
       label: 'GraphiX 2D Primitives [ZITR]',
-      code: 'RNM = ZITR
-use GraphiX
-
-c = GraphiX.create_canvas(800, 600)
-GraphiX.circle(c, 400, 300, 50, "#ff4444")
-GraphiX.rect(c, 50, 50, 200, 100, "#3388ff")
-GraphiX.line(c, 0, 0, 800, 600, "#ffffff")
-
-out "Canvas Objects Drawn:", len(c["elements"])
-out "Canvas Dimensions   :", c["width"], "x", c["height"]
-',
+      code: "RNM = ZITR\nuse GraphiX\n\nc = GraphiX.create_canvas(800, 600)\nGraphiX.circle(c, 400, 300, 50, \"#ff4444\")\nGraphiX.rect(c, 50, 50, 200, 100, \"#3388ff\")\nGraphiX.line(c, 0, 0, 800, 600, \"#ffffff\")\n\nout \"Canvas Objects Drawn:\", len(c[\"elements\"])\nout \"Canvas Dimensions   :\", c[\"width\"], \"x\", c[\"height\"]\n",
       input: '',
     },
     '052_terminx_colors_styles': {
       label: 'TerminX ANSI Color Palette [ZITR]',
-      code: 'RNM = ZITR
-use TerminX
-
-out TerminX.bold("=== TerminX Styling Suite ===")
-out TerminX.green("[SUCCESS]") + " Pipeline initialized"
-out TerminX.yellow("[WARNING]") + " Memory threshold at 80%"
-out TerminX.red("[ERROR]  ") + " Connection dropped"
-out TerminX.blue("[INFO]   ") + " Running under ZITR native engine"
-',
+      code: "RNM = ZITR\nuse TerminX\n\nout TerminX.bold(\"=== TerminX Styling Suite ===\")\nout TerminX.green(\"[SUCCESS]\") + \" Pipeline initialized\"\nout TerminX.yellow(\"[WARNING]\") + \" Memory threshold at 80%\"\nout TerminX.red(\"[ERROR]  \") + \" Connection dropped\"\nout TerminX.blue(\"[INFO]   \") + \" Running under ZITR native engine\"\n",
       input: '',
     },
     '057_gamex_sprite_2d_png': {
       label: 'GameX 2D Sprite Loader [ZITR]',
-      code: 'RNM = ZITR
-use GameX
-
-supported = GameX.formats()["2d"]
-out "Supported 2D Formats Count:", len(supported)
-
-sprite = GameX.load_sprite("player_walk.aseprite", "ASEPRITE")
-out "Loaded Sprite:", sprite["name"]
-out "Sprite Format:", sprite["format"]
-',
+      code: "RNM = ZITR\nuse GameX\n\nsupported = GameX.formats()[\"2d\"]\nout \"Supported 2D Formats Count:\", len(supported)\n\nsprite = GameX.load_sprite(\"player_walk.aseprite\", \"ASEPRITE\")\nout \"Loaded Sprite:\", sprite[\"name\"]\nout \"Sprite Format:\", sprite[\"format\"]\n",
       input: '',
     },
     '062_xanmin8_mobjects': {
       label: 'Xanmin8 Mathematical Objects [ZITR]',
-      code: 'RNM = ZITR
-use Xanmin8
-
-c = Xanmin8.Circle(2.5, "#ff3366")
-s = Xanmin8.Square(4.0, "#33ccff")
-txt = Xanmin8.MathTex("e^{i\pi} + 1 = 0")
-
-out "Created Circle  : radius =", c["radius"]
-out "Created Square  : side   =", s["side"]
-out "Created MathTex : formula=", txt["tex"]
-',
+      code: "RNM = ZITR\nuse Xanmin8\n\nc = Xanmin8.Circle(2.5, \"#ff3366\")\ns = Xanmin8.Square(4.0, \"#33ccff\")\ntxt = Xanmin8.MathTex(\"e^{i\pi} + 1 = 0\")\n\nout \"Created Circle  : radius =\", c[\"radius\"]\nout \"Created Square  : side   =\", s[\"side\"]\nout \"Created MathTex : formula=\", txt[\"tex\"]\n",
       input: '',
     },
     '068_os_env_and_paths': {
       label: 'os Environment & Current Directory [ZITR]',
-      code: 'RNM = ZITR
-use os
-
-cwd = os.getcwd()
-out "Current Directory:", cwd
-out "OS Platform Name :", os.name
-
-user = os.getenv("USER")
-out "Current User env :", user
-',
+      code: "RNM = ZITR\nuse os\n\ncwd = os.getcwd()\nout \"Current Directory:\", cwd\nout \"OS Platform Name :\", os.name\n\nuser = os.getenv(\"USER\")\nout \"Current User env :\", user\n",
       input: '',
     },
     '073_time_benchmarking': {
       label: 'time Microsecond Precision Profiler [ZITR]',
-      code: 'RNM = ZITR
-use time
-
-t0 = time.perf_counter()
-total = 0
-loop i from 0 to 10000:
-  total = total + i
-end
-t1 = time.perf_counter()
-
-elapsed = t1 - t0
-out "Computed Sum :", total
-out "Elapsed Time :", elapsed, "seconds"
-',
+      code: "RNM = ZITR\nuse time\n\nt0 = time.perf_counter()\ntotal = 0\nloop i from 0 to 10000:\n  total = total + i\nend\nt1 = time.perf_counter()\n\nelapsed = t1 - t0\nout \"Computed Sum :\", total\nout \"Elapsed Time :\", elapsed, \"seconds\"\n",
       input: '',
     },
     '075_random_distributions': {
       label: 'random Sampling & Shuffling [ZITR]',
-      code: 'RNM = ZITR
-use random
-
-dice = random.randint(1, 6)
-out "Dice Roll 1-6:", dice
-
-val = random.uniform(10.0, 20.0)
-out "Uniform Float in [10, 20]:", val
-
-items = ["alpha", "beta", "gamma", "delta"]
-choice = random.choice(items)
-out "Random selection:", choice
-',
+      code: "RNM = ZITR\nuse random\n\ndice = random.randint(1, 6)\nout \"Dice Roll 1-6:\", dice\n\nval = random.uniform(10.0, 20.0)\nout \"Uniform Float in [10, 20]:\", val\n\nitems = [\"alpha\", \"beta\", \"gamma\", \"delta\"]\nchoice = random.choice(items)\nout \"Random selection:\", choice\n",
       input: '',
     },
     '076_json_serialization': {
       label: 'json Nested Object Serialization [XCOM]',
-      code: 'RNM = XCOM
-use json
-
-cfg = {
-  "app": "XPP",
-  "version": "0.4.5",
-  "engines": ["ZITR", "ZCOM", "ZJIT", "XCOM", "XITR"],
-  "active": True
-}
-
-s = json.dumps(cfg)
-out "Serialized JSON:"
-out s
-
-parsed = json.loads(s)
-out "Parsed back app name:", parsed["app"]
-',
+      code: "RNM = XCOM\nuse json\n\ncfg = {\n  \"app\": \"XPP\",\n  \"version\": \"0.4.5\",\n  \"engines\": [\"ZITR\", \"ZCOM\", \"ZJIT\", \"XCOM\", \"XITR\"],\n  \"active\": True\n}\n\ns = json.dumps(cfg)\nout \"Serialized JSON:\"\nout s\n\nparsed = json.loads(s)\nout \"Parsed back app name:\", parsed[\"app\"]\n",
       input: '',
     },
     '079_collections_counter': {
       label: 'collections Counter Frequencies [ZITR]',
-      code: 'RNM = ZITR
-use collections
-
-words = ["apple", "banana", "apple", "cherry", "banana", "apple"]
-cnt = collections.Counter(words)
-out "=== Frequency Counter ==="
-out "Frequencies:", cnt
-out "Most Common:", cnt.most_common(1)
-',
+      code: "RNM = ZITR\nuse collections\n\nwords = [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"]\ncnt = collections.Counter(words)\nout \"=== Frequency Counter ===\"\nout \"Frequencies:\", cnt\nout \"Most Common:\", cnt.most_common(1)\n",
       input: '',
     },
     '086_sqlite3_create_table': {
       label: 'sqlite3 In-Memory Table Creation [ZITR]',
-      code: 'RNM = ZITR
-use sqlite3
-
-conn = sqlite3.connect(":memory:")
-sqlite3.execute(conn, "CREATE TABLE logs (id INT, message TEXT);")
-sqlite3.execute(conn, "INSERT INTO logs VALUES (1, \'System started\');")
-sqlite3.execute(conn, "INSERT INTO logs VALUES (2, \'All tests passed\');")
-
-cur = sqlite3.execute(conn, "SELECT * FROM logs;")
-rows = sqlite3.fetchall(cur)
-out "=== SQLite Records ==="
-loop r in rows:
-  out "Log Entry:", r
-end
-',
+      code: "RNM = ZITR\nuse sqlite3\n\nconn = sqlite3.connect(\":memory:\")\nsqlite3.execute(conn, \"CREATE TABLE logs (id INT, message TEXT);\")\nsqlite3.execute(conn, \"INSERT INTO logs VALUES (1, 'System started');\")\nsqlite3.execute(conn, \"INSERT INTO logs VALUES (2, 'All tests passed');\")\n\ncur = sqlite3.execute(conn, \"SELECT * FROM logs;\")\nrows = sqlite3.fetchall(cur)\nout \"=== SQLite Records ===\"\nloop r in rows:\n  out \"Log Entry:\", r\nend\n",
       input: '',
     },
     '098_safe_fail_recovery': {
       label: 'Safe/Fail Error Resilience [ZITR]',
-      code: 'RNM = ZITR
-
-out "=== Safe / Fail Resilience ==="
-safe:
-  out "Attempting dangerous division:"
-  denom = 0
-  val = 100 / denom
-  out "Never reaches here"
-fail err:
-  out "Caught handled error successfully!"
-end
-out "Program recovered and continues normally"
-',
+      code: "RNM = ZITR\n\nout \"=== Safe / Fail Resilience ===\"\nsafe:\n  out \"Attempting dangerous division:\"\n  denom = 0\n  val = 100 / denom\n  out \"Never reaches here\"\nfail err:\n  out \"Caught handled error successfully!\"\nend\nout \"Program recovered and continues normally\"\n",
       input: '',
     },
     '100_matrix_neural_layer': {
       label: 'Combo: Neural Network Forward Layer [XITR]',
-      code: 'RNM = XITR
-use Xnum
-use mathX
-
-fn sigmoid(x):
-  return 1.0 / (1.0 + mathX.exp(-x))
-end
-
-inputs = [0.5, 0.8]
-weights = [[0.2, 0.4], [0.7, 0.1]]
-bias = [0.1, -0.2]
-
-# Compute z = W * x + b
-z1 = (weights[0][0] * inputs[0]) + (weights[0][1] * inputs[1]) + bias[0]
-z2 = (weights[1][0] * inputs[0]) + (weights[1][1] * inputs[1]) + bias[1]
-
-a1 = sigmoid(z1)
-a2 = sigmoid(z2)
-
-out "=== Neural Layer Activation ==="
-out "Layer Inputs   :", inputs
-out "Neuron 1 Output:", a1
-out "Neuron 2 Output:", a2
-',
+      code: "RNM = XITR\nuse Xnum\nuse mathX\n\nfn sigmoid(x):\n  return 1.0 / (1.0 + mathX.exp(-x))\nend\n\ninputs = [0.5, 0.8]\nweights = [[0.2, 0.4], [0.7, 0.1]]\nbias = [0.1, -0.2]\n\n# Compute z = W * x + b\nz1 = (weights[0][0] * inputs[0]) + (weights[0][1] * inputs[1]) + bias[0]\nz2 = (weights[1][0] * inputs[0]) + (weights[1][1] * inputs[1]) + bias[1]\n\na1 = sigmoid(z1)\na2 = sigmoid(z2)\n\nout \"=== Neural Layer Activation ===\"\nout \"Layer Inputs   :\", inputs\nout \"Neuron 1 Output:\", a1\nout \"Neuron 2 Output:\", a2\n",
       input: '',
     },
     '110_full_stack_xpp_app': {
       label: 'Combo: Full-Stack Integrated App [XITR]',
-      code: 'RNM = XITR
-use sqlite3
-use XWeb
-use TerminX
-
-out TerminX.banner("X++ Full-Stack Demo", "magenta")
-
-# 1. Database layer
-conn = sqlite3.connect(":memory:")
-sqlite3.execute(conn, "CREATE TABLE stats (key TEXT, val INT);")
-sqlite3.execute(conn, "INSERT INTO stats VALUES (\'visits\', 1540);")
-sqlite3.execute(conn, "INSERT INTO stats VALUES (\'stars\', 48);")
-
-rows = sqlite3.fetchall(sqlite3.execute(conn, "SELECT * FROM stats;"))
-out TerminX.green("[DB] Stats loaded:")
-loop r in rows:
-  out "  *", r[0], "=", r[1]
-end
-
-# 2. Web layer
-dash = XWeb.page("System Overview", "Database and Web service synchronized.")
-out TerminX.blue("[WEB] Generated dashboard view:")
-out "Length of HTML payload:", len(dash), "bytes"
-out TerminX.bold("=== Full-Stack Pipeline Complete ===")
-',
+      code: "RNM = XITR\nuse sqlite3\nuse XWeb\nuse TerminX\n\nout TerminX.banner(\"X++ Full-Stack Demo\", \"magenta\")\n\n# 1. Database layer\nconn = sqlite3.connect(\":memory:\")\nsqlite3.execute(conn, \"CREATE TABLE stats (key TEXT, val INT);\")\nsqlite3.execute(conn, \"INSERT INTO stats VALUES ('visits', 1540);\")\nsqlite3.execute(conn, \"INSERT INTO stats VALUES ('stars', 48);\")\n\nrows = sqlite3.fetchall(sqlite3.execute(conn, \"SELECT * FROM stats;\"))\nout TerminX.green(\"[DB] Stats loaded:\")\nloop r in rows:\n  out \"  *\", r[0], \"=\", r[1]\nend\n\n# 2. Web layer\ndash = XWeb.page(\"System Overview\", \"Database and Web service synchronized.\")\nout TerminX.blue(\"[WEB] Generated dashboard view:\")\nout \"Length of HTML payload:\", len(dash), \"bytes\"\nout TerminX.bold(\"=== Full-Stack Pipeline Complete ===\")\n",
       input: '',
     },
     'xgui_live_preview': {
       label: 'XGUI Interactive Desktop/Web UI [ZITR]',
-      code: 'RNM = ZITR
-use XGUI
-
-win = XGUI.window("X++ Dashboard")
-win.add(XGUI.heading("X++ v0.5.0 Control Panel"))
-win.add(XGUI.card("System Status", XGUI.badge("ONLINE") + " " + XGUI.label("All 35 stdlibs active in browser.")))
-win.add(XGUI.progress(85, 100))
-win.add(XGUI.button("Run Diagnostics", "alert(\'X++ Diagnostics OK!\')"))
-win.show()
-',
+      code: "RNM = ZITR\nuse XGUI\n\nwin = XGUI.window(\"X++ Dashboard\")\nwin.add(XGUI.heading(\"X++ v0.5.0 Control Panel\"))\nwin.add(XGUI.card(\"System Status\", XGUI.badge(\"ONLINE\") + \" \" + XGUI.label(\"All 35 stdlibs active in browser.\")))\nwin.add(XGUI.progress(85, 100))\nwin.add(XGUI.button(\"Run Diagnostics\", \"alert('X++ Diagnostics OK!')\"))\nwin.show()\n",
       input: '',
     },
     'graphix_visual_canvas': {
       label: 'GraphiX Live SVG Canvas [ZITR]',
-      code: 'RNM = ZITR
-use GraphiX
-
-c = GraphiX.create_canvas(520, 300, "Cosmic Scene")
-GraphiX.rect(c, 30, 30, 180, 110, "#3b82f6")
-GraphiX.circle(c, 320, 150, 75, "#ec4899")
-GraphiX.line(c, 20, 260, 500, 260, "#22d3ee")
-GraphiX.text("X++ GraphiX", 45, 92, "#ffffff")
-GraphiX.show(c)
-',
+      code: "RNM = ZITR\nuse GraphiX\n\nc = GraphiX.create_canvas(520, 300, \"Cosmic Scene\")\nGraphiX.rect(c, 30, 30, 180, 110, \"#3b82f6\")\nGraphiX.circle(c, 320, 150, 75, \"#ec4899\")\nGraphiX.line(c, 20, 260, 500, 260, \"#22d3ee\")\nGraphiX.text(\"X++ GraphiX\", 45, 92, \"#ffffff\")\nGraphiX.show(c)\n",
       input: '',
     },
     'xplotlib_visual_chart': {
       label: 'Xplotlib Live Chart + ASCII [ZITR]',
-      code: 'RNM = ZITR
-use Xplotlib
-
-Xplotlib.figure()
-Xplotlib.title("Quadratic Growth")
-Xplotlib.plot([0, 1, 2, 3, 4, 5], [0, 1, 4, 9, 16, 25])
-Xplotlib.scatter([0, 1, 2, 3, 4, 5], [0, 1, 4, 9, 16, 25])
-Xplotlib.show()
-',
+      code: "RNM = ZITR\nuse Xplotlib\n\nXplotlib.figure()\nXplotlib.title(\"Quadratic Growth\")\nXplotlib.plot([0, 1, 2, 3, 4, 5], [0, 1, 4, 9, 16, 25])\nXplotlib.scatter([0, 1, 2, 3, 4, 5], [0, 1, 4, 9, 16, 25])\nXplotlib.show()\n",
       input: '',
     },
   };
