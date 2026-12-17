@@ -45,7 +45,7 @@
       <div class="section-head" style="margin-bottom:34px">
         <span class="kicker">Documentation</span>
         <h1>X++ v0.5.0 <span class="grad-text">Language &amp; Standard Libraries</span></h1>
-        <p class="lead">Complete documentation for the X++ syntax, the decentralized package manager (XPM), all 5 execution engines (RNMs), and all 35 upgraded standard libraries.</p>
+        <p class="lead">Complete documentation for the X++ syntax, the decentralized package manager (XPM), all 5 execution engines (RNMs), and all 34 built-in standard libraries.</p>
       </div>
 
       <div class="docs-layout">
@@ -178,11 +178,11 @@ out "zeros:", Xnum.zeros([2, 2])</pre>
 out "hello", "world"
 out 1, 2, "three"
 out [1, 2, 3]
-out {"name": "xpp", "version": "0.4.1"}</pre>
+out {"name": "xpp", "version": "0.5.0"}</pre>
             <pre data-lang="sh" data-name="output">hello world
 1 2 three
 [1, 2, 3]
-{"name": xpp, "version": 0.4.1}</pre>
+{"name": xpp, "version": 0.5.0}</pre>
             <p>(Yes — string values inside lists and dicts print without quotes. That's the native VM's display style, faithfully reproduced here.)</p>
           </section>
 
@@ -296,7 +296,7 @@ true
             <pre data-lang="xpp" data-name="dicts.xp" data-open-in-playground="yes">RNM=ZITR
 
 user = {"name": "Aagastya", "lang": "X++"}
-user.version = "0.4.1"          # dot assignment
+user.version = "0.5.0"          # dot assignment
 user["os"] = "Windows"          # bracket assignment
 
 out user
@@ -309,12 +309,12 @@ out contains(user, "os")
 
 out get(user, "missing")            # nil if absent
 out get(user, "missing", "nope")    # with a default</pre>
-            <pre data-lang="sh" data-name="output">{"name": Aagastya, "lang": X++, "version": 0.4.1, "os": Windows}
+            <pre data-lang="sh" data-name="output">{"name": Aagastya, "lang": X++, "version": 0.5.0, "os": Windows}
 Aagastya
 X++
 4
 [name, lang, version, os]
-[Aagastya, X++, 0.4.1, Windows]
+[Aagastya, X++, 0.5.0, Windows]
 true
 nil
 nope</pre>

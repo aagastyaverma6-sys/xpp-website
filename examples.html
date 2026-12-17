@@ -45,7 +45,7 @@
             <div class="section-head" style="margin-bottom:20px">
         <span class="kicker">Copy · paste · run</span>
         <h1>110 Examples you can <span class="grad-text">steal &amp; run</span></h1>
-        <p class="lead">Every snippet below is real, tested X++ v0.5.0 — verified across all 5 RNMs (XCOM, XITR, ZCOM, ZITR, ZJIT) and 35 Standard Libraries. Hit <b>▶ playground</b> to run in-browser, or copy and run with <span class="code-inline">x run examples/...</span>.</p>
+        <p class="lead">Every snippet below is real, tested X++ v0.5.0 — verified across all 5 RNMs (XCOM, XITR, ZCOM, ZITR, ZJIT) and 35 Upgraded Standard Libraries. Hit <b>▶ playground</b> to run in-browser, or copy and run with <span class="code-inline">x run examples/...</span>.</p>
         <div style="margin-top:20px;max-width:640px;">
           <input type="text" id="ex-search" placeholder="Search 110 examples by lib (mathX, GameX, Xnum, os, sqlite3...), title, or keyword..." style="width:100%;padding:12px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card-bg, #161b22);color:var(--text, #fff);font-size:15px;box-sizing:border-box;">
         </div>
@@ -1216,7 +1216,7 @@ end</pre>
 use ScrapeX
 use json
 
-raw_html = &quot;&lt;div class=&#x27;post&#x27;&gt;&lt;h2&gt;Release 0.5.0&lt;/h2&gt;&lt;p&gt;Huge update with 35 stdlibs&lt;/p&gt;&lt;/div&gt;&quot;
+raw_html = &quot;&lt;div class=&#x27;post&#x27;&gt;&lt;h2&gt;Release 0.5.0&lt;/h2&gt;&lt;p&gt;Huge update with 35 upgraded stdlibs&lt;/p&gt;&lt;/div&gt;&quot;
 doc = ScrapeX.parse(raw_html)
 title = ScrapeX.get_text(ScrapeX.select_one(doc, &quot;h2&quot;))
 body = ScrapeX.get_text(ScrapeX.select_one(doc, &quot;p&quot;))
