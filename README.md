@@ -128,9 +128,9 @@ RESEND_API_KEY=re_xxx CONTACT_EMAIL=you@example.com npx vercel dev
 ## The web playground
 
 `assets/js/xpp-interpreter.js` is a dependency-free JavaScript port of the native ZITR VM
-semantics (v0.4.5), including the full strict-pseudocode grammar (`fn`, `if/elif/else`,
+semantics (v0.5.0), including the full strict-pseudocode grammar (`fn`, `if/elif/else`,
 `while`, `loop from/to/step`, `loop in`, `safe/fail`, `out`, `push … to`, `in`, `read`, …),
-first-class package management (`x install github.com/<user>/<repo>`), 34 standard libraries
+first-class package management (`x install github.com/<user>/<repo>`), 35 standard libraries
 spanning mathematical computing (`mathX`, `Xsci`, `Xnum`, `Xlin`, `XCAS`, `XCalculus`, `Xplotlib`),
 web dev (`ScrapeX`, `XWeb`, `XWview`), development suites (`GraphiX`, `XGUI`, `TerminX`, `Xin`,
 `GameX`, `Xanmin8`), and system utilities (`os`, `sys`, `pathlib`, `shutil`, `time`, `datetime`,
