@@ -203,8 +203,10 @@
     const inputBox = $('#xpp-input');
     const runBtn = $('#pg-run');
     const shareBtn = $('#pg-share');
+    const downloadBtn = $('#pg-download');
     const resetBtn = $('#pg-reset');
     const clearBtn = $('#pg-clear');
+    const cursorEl = $('#pg-cursor');
     const sel = $('#pg-example');
     const status = $('#pg-status');
     const statusLed = $('#pg-status-led');
@@ -215,11 +217,32 @@
       const showPrev = which === 'preview';
       output.style.display = showPrev ? 'none' : 'block';
       preview.style.display = showPrev ? 'block' : 'none';
-      if (tabConsole) tabConsole.style.fontWeight = showPrev ? '400' : '700';
-      if (tabPreview) tabPreview.style.fontWeight = showPrev ? '700' : '400';
+      if (tabConsole) tabConsole.classList.toggle('active', !showPrev);
+      if (tabPreview) tabPreview.classList.toggle('active', showPrev);
     }
     if (tabConsole) tabConsole.addEventListener('click', () => switchTab('console'));
     if (tabPreview) tabPreview.addEventListener('click', () => switchTab('preview'));
+
+    function updateCursor() {
+      if (!cursorEl) return;
+      const pos = editor.selectionStart || 0;
+      const before = editor.value.slice(0, pos);
+      const lines = before.split('\n');
+      cursorEl.textContent = 'Ln ' + lines.length + ', Col ' + (lines[lines.length - 1].length + 1);
+    }
+    editor.addEventListener('keyup', updateCursor);
+    editor.addEventListener('click', updateCursor);
+
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', function () {
+        const blob = new Blob([editor.value], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'main.xp';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+    }
 
     /* ---------------------------------------------------- state restore */
 
@@ -280,6 +303,7 @@
       let g = '';
       for (let i = 1; i <= lines; i++) g += i + '\n';
       gutter.textContent = g;
+      updateCursor();
     }
 
     function syncScroll() {
@@ -311,6 +335,24 @@
           editor.selectionStart = editor.selectionEnd = s + ins.length;
           render(); saveState();
         }
+      } else if ((e.ctrlKey || e.metaKey) && e.key === '/') {
+        e.preventDefault();
+        const s = editor.selectionStart, t = editor.selectionEnd;
+        const val = editor.value;
+        const blockStart = val.lastIndexOf('\n', s - 1) + 1;
+        let blockEnd = val.indexOf('\n', t);
+        if (blockEnd === -1) blockEnd = val.length;
+        const lines = val.slice(blockStart, blockEnd).split('\n');
+        const allCommented = lines.every(function (l) { return /^\s*#/.test(l) || l.trim() === ''; });
+        const nextLines = lines.map(function (l) {
+          if (l.trim() === '') return l;
+          return allCommented ? l.replace(/^(\s*)#\s?/, '$1') : l.replace(/^(\s*)/, '$1# ');
+        });
+        const replaced = nextLines.join('\n');
+        editor.value = val.slice(0, blockStart) + replaced + val.slice(blockEnd);
+        editor.selectionStart = blockStart;
+        editor.selectionEnd = blockStart + replaced.length;
+        render(); saveState();
       } else if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.keyCode === 13)) {
         e.preventDefault();
         runCode();

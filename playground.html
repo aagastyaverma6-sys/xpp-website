@@ -40,12 +40,12 @@
     </div>
   </header>
 
-  <main class="section" style="padding-top:44px;padding-bottom:40px">
-    <div class="wrap">
-      <div class="section-head" style="margin-bottom:26px">
+  <main class="section" style="padding-top:36px;padding-bottom:40px">
+    <div class="wrap pg-wrap">
+      <div class="section-head" style="margin-bottom:22px">
         <span class="kicker">Web playground</span>
         <h1>Run X++ <span class="grad-text">right here</span></h1>
-        <p class="lead">A faithful port of the ZITR VM, running entirely in your browser. Same pseudocode, same semantics — quirks faithfully included. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run.</p>
+        <p class="lead">Full X++ v0.5.0 browser runtime with all 35 standard libraries and live visual previews. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run.</p>
       </div>
 
       <div class="pg">
@@ -55,6 +55,7 @@
             <span class="title">editor</span>
             <span class="spacer"></span>
             <select class="pg-select" id="pg-example" aria-label="Load an example"></select>
+            <button class="btn ghost small" id="pg-download" title="Download code as .xp file">.xp</button>
             <button class="btn ghost small" id="pg-reset" title="Reset to the default example">Reset</button>
           </div>
           <div class="editor-wrap">
@@ -72,26 +73,31 @@
             <span style="font-family:var(--mono);font-size:11px;color:var(--faint)">for <span class="code-inline">in</span> reads — one line each</span>
           </div>
           <div class="pg-input" style="border-top:none">
-            <textarea id="xpp-input" placeholder="Lines that in "…" will read, top to bottom"></textarea>
+            <textarea id="xpp-input" placeholder="Lines that in '...' will read, top to bottom"></textarea>
+          </div>
+          <div class="pg-status">
+            <span id="pg-cursor" style="font-family:var(--mono);color:var(--muted)">Ln 1, Col 1</span>
+            <span style="margin-left:auto;color:var(--faint);font-family:var(--mono);font-size:11px">Tab: indent · Ctrl+/: comment · Ctrl+Enter: run</span>
           </div>
         </div>
 
         <!-- output -->
         <div class="pg-panel">
           <div class="pg-panel-head">
-            <span class="title">output</span>
-            <button class="btn ghost small" id="pg-tab-console" style="margin-left:8px;font-weight:700">Console</button>
-            <button class="btn ghost small" id="pg-tab-preview">Preview <span id="pg-preview-badge" style="display:none;margin-left:4px;padding:1px 6px;border-radius:999px;background:#3b82f6;color:#fff;font-size:10px">0</span></button>
+            <div class="pg-tabs" role="tablist">
+              <button class="pg-tab active" id="pg-tab-console" role="tab" aria-selected="true">Console</button>
+              <button class="pg-tab" id="pg-tab-preview" role="tab" aria-selected="false">Preview <span id="pg-preview-badge" style="display:none;padding:1px 6px;border-radius:999px;background:#3b82f6;color:#fff;font-size:10px">0</span></button>
+            </div>
             <span class="spacer"></span>
             <button class="btn ghost small" id="pg-clear">Clear</button>
-            <button class="btn ghost small" id="pg-share">Copy share link</button>
-            <button class="btn run small" id="pg-run">
+            <button class="btn ghost small" id="pg-share">Share</button>
+            <button class="btn run small" id="pg-run" style="flex-shrink:0">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg>
               Run
             </button>
           </div>
           <pre class="pg-output" id="xpp-output"><span class="o-dim">output appears here — press Run (or Ctrl/Cmd + Enter)</span></pre>
-          <div id="xpp-preview" style="display:none;min-height:360px;max-height:540px;overflow:auto;padding:16px;background:#070b14;border-top:1px solid var(--border)">
+          <div id="xpp-preview" style="display:none;flex:1;min-height:360px;max-height:560px;overflow:auto;padding:16px;background:#070b14;">
             <span class="o-dim">Visual output from GraphiX, Xplotlib, XGUI, XWview, and Xanmin8 appears here.</span>
           </div>
           <div class="pg-status" id="pg-status">
