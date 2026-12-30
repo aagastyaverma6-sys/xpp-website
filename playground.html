@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a14">
   <title>Playground — X++ (XPlusPlus)</title>
   <meta name="description" content="Run X++ pseudocode right in your browser — a faithful port of the native ZITR VM semantics. No install, no account.">
+  <meta property="og:site_name" content="X++ (XPlusPlus)">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
-  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.3">
+  <script type="module" src="assets/vendor/liquid-glass/components.min.js?v=1.0.1"></script>
 </head>
-<body>
+<body data-lg-backdrop="#page-backdrop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap">
@@ -22,7 +27,7 @@
         <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <lg-navbar refraction="0">
+        <lg-navbar>
           <a href="index.html">Home</a>
           <a href="docs.html">Docs &amp; StdLibs</a>
           <a href="examples.html">Examples</a>
@@ -47,7 +52,7 @@
     </div>
   </header>
 
-  <main class="section" style="padding-top:36px;padding-bottom:40px">
+  <main id="main" class="section" style="padding-top:36px;padding-bottom:40px">
     <div class="wrap pg-wrap">
       <div class="section-head" style="margin-bottom:22px">
         <span class="kicker">Web playground</span>
@@ -147,7 +152,7 @@
             <h4>Site</h4>
             <ul>
               <li><a href="index.html">Home</a></li>
-              <li><a href="docs.html">Learn</a></li>
+              <li><a href="docs.html">Docs &amp; StdLibs</a></li>
               <li><a href="examples.html">Examples</a></li>
               <li><a href="playground.html">Playground</a></li>
               <li><a href="feedback.html">Feedback</a></li>
@@ -171,10 +176,10 @@
     </div>
   </footer>
 
-  <script src="assets/js/highlight.js"></script>
+  <script src="assets/js/highlight.js?v=0.5.3"></script>
   <script src="assets/js/xpp-interpreter.js"></script>
   <script src="assets/js/xpp-stdlibs.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=0.5.3"></script>
   <script src="assets/js/playground.js?v=0.5.0-2"></script>
 </body>
 </html>

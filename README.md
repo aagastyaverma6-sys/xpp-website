@@ -125,6 +125,37 @@ RESEND_API_KEY=re_xxx CONTACT_EMAIL=you@example.com npx vercel dev
 
 ---
 
+## Liquid Glass UI
+
+The translucent nav bar, glass cards, CTA band and OS tabs are
+[Liquid Glass](https://liquidglass.dev) web components (`lg-panel`, `lg-navbar`,
+`lg-segmented`). The library is **vendored** at `assets/vendor/liquid-glass/`
+(MIT, single self-contained ES module — no CDN, no build step):
+
+```
+assets/vendor/liquid-glass/
+├── components.min.js   engine + custom elements (v1.0.1)
+├── LICENSE             MIT (upstream: github.com/gentpan/liquidglass)
+└── README.md           version + upgrade instructions
+```
+
+How the glass is wired up (all of it lives in `assets/css/style.css`):
+
+- **Backdrop.** `<body data-lg-backdrop="#page-backdrop">` + the `.page-backdrop`
+  layer gives every glass surface a real, aligned image to refract — the library's
+  `copy` mode, which works in Chrome, Safari *and* Firefox (a plain page backdrop
+  only refracts in Blink). The `--glass-backdrop` gradient is defined per theme.
+- **Tokens.** All `--lg-*` variables are overridden in `:root` /
+  `html[data-theme="light"]`. `--lg-surface` is `transparent` (the glass sits over
+  the page); `--lg-tint` is the frosted body colour.
+- **Navbar.** `lg-navbar` draws an aligned copy of every label inside its sliding
+  pill, so `--lg-nav-pill` must be an *opaque* colour. The label copy and the real
+  links share exactly the same type metrics (otherwise the labels look doubled).
+- **Blur.** `backdrop-filter` blur sits on the glass host (`lg-panel`,
+  `lg-segmented`) because the library isolates each glass host.
+- **Theme switching.** `main.js` re-seats glass elements on theme change so the
+  backdrop copy picks up the new gradient.
+
 ## The web playground
 
 `assets/js/xpp-interpreter.js` is a dependency-free JavaScript port of the native ZITR VM
@@ -158,6 +189,7 @@ all stated honestly on the playground page.
 │   ├── js/main.js        nav / theme / tabs / copy buttons
 │   ├── js/playground.js  editor + runner UI
 │   ├── js/feedback.js    form logic
+│   ├── vendor/liquid-glass/   Liquid Glass v1.0.1 (MIT) — self-hosted web components
 │   └── img/              logo + favicons (from the XPP repo)
 ├── package.json          one dependency: nodemailer (Gmail path)
 ├── vercel.json           caching + security headers

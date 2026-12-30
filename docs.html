@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a14">
   <title>Learn X++ in 15 minutes — X++ (XPlusPlus)</title>
   <meta name="description" content="A fast, friendly introduction to the X++ programming language: printing, variables, lists, dicts, loops, functions, safe/fail error handling, builtins and run modes.">
+  <meta property="og:site_name" content="X++ (XPlusPlus)">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
-  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.3">
+  <script type="module" src="assets/vendor/liquid-glass/components.min.js?v=1.0.1"></script>
 </head>
-<body>
+<body data-lg-backdrop="#page-backdrop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap">
@@ -22,7 +27,7 @@
         <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <lg-navbar refraction="0">
+        <lg-navbar>
           <a href="index.html">Home</a>
           <a href="docs.html" class="active" aria-current="page">Docs &amp; StdLibs</a>
           <a href="examples.html">Examples</a>
@@ -47,12 +52,12 @@
     </div>
   </header>
 
-  <main class="section" style="padding-top:56px">
+  <main id="main" class="section" style="padding-top:56px">
     <div class="wrap">
       <div class="section-head" style="margin-bottom:34px">
         <span class="kicker">Documentation</span>
         <h1>X++ v0.5.2 <span class="grad-text">Language &amp; Standard Libraries</span></h1>
-        <p class="lead">Complete documentation for the X++ syntax, the decentralized package manager (XPM), all 5 execution engines (RNMs), and all 34 built-in standard libraries.</p>
+        <p class="lead">Complete documentation for the X++ syntax, the decentralized package manager (XPM), all 5 execution engines (RNMs), and all 35 built-in standard libraries.</p>
       </div>
 
       <div class="docs-layout">
@@ -564,7 +569,7 @@ xppvm zitr app.xp               # run with no Python at all</pre>
             <h4>Site</h4>
             <ul>
               <li><a href="index.html">Home</a></li>
-              <li><a href="docs.html">Learn</a></li>
+              <li><a href="docs.html">Docs &amp; StdLibs</a></li>
               <li><a href="examples.html">Examples</a></li>
               <li><a href="playground.html">Playground</a></li>
               <li><a href="feedback.html">Feedback</a></li>
@@ -588,7 +593,7 @@ xppvm zitr app.xp               # run with no Python at all</pre>
     </div>
   </footer>
 
-  <script src="assets/js/highlight.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/highlight.js?v=0.5.3"></script>
+  <script src="assets/js/main.js?v=0.5.3"></script>
 </body>
 </html>
