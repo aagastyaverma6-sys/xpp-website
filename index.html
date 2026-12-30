@@ -129,24 +129,24 @@ Dot Product: 11</pre>
           <p class="lead">No centralized walled gardens. Install libraries directly from delocalized GitHub repositories with full dependency resolution and lockfiles.</p>
         </div>
         <div class="grid cols-3">
-          <div class="card hover">
+          <lg-panel class="card hover">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div>
             <h3>x install github.com/&lt;lib&gt;</h3>
             <p>Clones or fetches tarball archives directly from GitHub into your project's <span class="code-inline">xpp_packages/</span> or globally.</p>
             <div class="sub">git clone &amp; tarball fallbacks</div>
-          </div>
-          <div class="card hover">
+          </lg-panel>
+          <lg-panel class="card hover">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg></div>
             <h3>xpp.json &amp; xpp.lock</h3>
             <p>Deterministic dependency tracking and cryptographic commit pinning so builds reproduce identically everywhere.</p>
             <div class="sub">x init · x update · x remove</div>
-          </div>
-          <div class="card hover">
+          </lg-panel>
+          <lg-panel class="card hover">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
             <h3>Zero Config In-Code</h3>
             <p>Import installed packages with natural syntax: <span class="code-inline">use "github.com/owner/repo"</span> or <span class="code-inline">use libname</span>.</p>
             <div class="sub">works in all 5 RNMs</div>
-          </div>
+          </lg-panel>
         </div>
       </div>
     </section>
@@ -161,29 +161,29 @@ Dot Product: 11</pre>
         </div>
         <div class="grid cols-2">
           <!-- Math -->
-          <div class="card hover">
+          <lg-panel class="card hover">
             <div class="icon" style="color:#3b82f6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M4 5h16M9 9l6 6M15 9l-6 6"/></svg></div>
             <h3>Mathematical Libs</h3>
             <p><b>mathX</b> (full math &amp; trig), <b>Xsci</b> (Scipy for XPP, quadrature, optimization, FFT), <b>Xnum</b> (Numpy multidimensional NDArray), <b>Xlin</b> (linear algebra, determinants, inverse, eigenvalues), <b>XCAS</b> (Computer Algebra System, differentiation &amp; integration), <b>XCalculus</b> (limits, gradients, divergence, curl, line/surface integrals), <b>Xplotlib</b> (2D, 3D surface, 4D animated plots in GUI/ASCII).</p>
-          </div>
+          </lg-panel>
           <!-- Web -->
-          <div class="card hover">
+          <lg-panel class="card hover">
             <div class="icon" style="color:#10b981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></div>
             <h3>Web Related Libraries</h3>
             <p><b>ScrapeX</b> (complete web scraper, DOM parser, CSS selectors, table/link extractors), <b>XWeb</b> (full-stack web pages outputting HTML/CSS/JS, routing, and static export), <b>XWview</b> (embedded webview windows with bidirectional JS bindings).</p>
-          </div>
+          </lg-panel>
           <!-- Development -->
-          <div class="card hover">
+          <lg-panel class="card hover">
             <div class="icon" style="color:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
             <h3>Development &amp; Creative Libs</h3>
             <p><b>GraphiX</b> (2D canvas graphics with CSS styling), <b>XGUI</b> (stunning desktop GUIs with glassmorphism, neo-brutalism, modern dark themes), <b>TerminX</b> (ANSI styling, progress bars, tables, boxes), <b>Xin</b> (keyboard &amp; mouse tracking), <b>GameX</b> (2D/3D games supporting PNG, PSD, TGA, WebP, GIF, SVG, DDS, ASEPRITE and FBX, OBJ, GLTF, BLEND, MAX, MAYA, USD, 3DS, DAE, STL), <b>Xanmin8</b> (Manim-style mathematical animations).</p>
-          </div>
+          </lg-panel>
           <!-- System -->
-          <div class="card hover">
+          <lg-panel class="card hover">
             <div class="icon" style="color:#ec4899"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
             <h3>System &amp; Utility Counterparts</h3>
             <p>Complete XPP counterparts: <b>os</b>, <b>sys</b>, <b>pathlib</b>, <b>shutil</b>, <b>time</b>, <b>datetime</b>, <b>random</b>, <b>json</b>, <b>csv</b>, <b>re</b>, <b>collections</b>, <b>itertools</b>, <b>functools</b>, <b>urllib</b>, <b>http</b>, <b>socket</b>, <b>unittest</b>, <b>logging</b>, <b>sqlite3</b>.</p>
-          </div>
+          </lg-panel>
         </div>
       </div>
     </section>
@@ -287,11 +287,11 @@ Dot Product: 11</pre>
         </lg-panel>
 
         <div data-tabs>
-          <div class="tabs">
-            <button class="tab active" data-tab="tab-win">Windows</button>
-            <button class="tab" data-tab="tab-mac">macOS</button>
-            <button class="tab" data-tab="tab-linux">Linux</button>
-          </div>
+          <lg-segmented value="tab-win" label="Operating system">
+            <button value="tab-win">Windows</button>
+            <button value="tab-mac">macOS</button>
+            <button value="tab-linux">Linux</button>
+          </lg-segmented>
 
           <div class="tab-panel active" id="tab-win">
             <pre data-lang="sh" data-name="PowerShell / Explorer">:: download and unpack the repository, then double-click setup.bat

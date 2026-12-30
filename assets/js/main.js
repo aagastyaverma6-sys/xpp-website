@@ -39,17 +39,24 @@
       });
     }
 
-    /* tabs */
+    /* tabs (supports both .tab buttons and <lg-segmented>) */
     document.querySelectorAll('[data-tabs]').forEach((group) => {
       const tabs = group.querySelectorAll('.tab');
       const panels = group.querySelectorAll('.tab-panel');
+      const activate = (target) => {
+        tabs.forEach((t) => t.classList.toggle('active', t.getAttribute('data-tab') === target));
+        panels.forEach((p) => p.classList.toggle('active', p.id === target));
+      };
       tabs.forEach((tab) => {
         tab.addEventListener('click', function () {
-          const target = tab.getAttribute('data-tab');
-          tabs.forEach((t) => t.classList.toggle('active', t === tab));
-          panels.forEach((p) => p.classList.toggle('active', p.id === target));
+          activate(tab.getAttribute('data-tab'));
         });
       });
+      const seg = group.querySelector('lg-segmented');
+      if (seg) {
+        seg.addEventListener('change', () => activate(seg.value));
+        seg.addEventListener('select', (e) => activate(e.detail?.value || seg.value));
+      }
     });
 
     /* copy buttons */
