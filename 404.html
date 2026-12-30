@@ -6,7 +6,8 @@
   <title>404 — X++ (XPlusPlus)</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
+  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
 </head>
 <body>
 
@@ -15,14 +16,16 @@
       <a class="brand" href="index.html">
         <img src="assets/img/xpp-logo.png" alt="X++ logo">
         <span>X<span class="plus">++</span></span>
-        <span class="ver">v0.5.0</span>
+        <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <a href="index.html">Home</a>
-        <a href="docs.html">Learn</a>
-        <a href="examples.html">Examples</a>
-        <a href="playground.html">Playground</a>
-        <a href="feedback.html">Feedback</a>
+        <lg-navbar>
+          <a href="index.html">Home</a>
+          <a href="docs.html">Docs &amp; StdLibs</a>
+          <a href="examples.html">Examples</a>
+          <a href="playground.html">Playground</a>
+          <a href="feedback.html">Feedback</a>
+        </lg-navbar>
       </nav>
     </div>
   </header>

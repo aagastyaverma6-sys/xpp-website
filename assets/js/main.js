@@ -68,6 +68,9 @@
         const prev = btn.textContent;
         btn.textContent = 'copied ✓';
         btn.classList.add('done');
+        import('https://liquidglass.dev/lib/components.min.js')
+          .then(function (m) { if (m && m.toast) m.toast('Copied to clipboard', { icon: 'check', duration: 1800 }); })
+          .catch(function () {});
         setTimeout(function () { btn.textContent = prev; btn.classList.remove('done'); }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {

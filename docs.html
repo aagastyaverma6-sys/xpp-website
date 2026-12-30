@@ -7,7 +7,8 @@
   <meta name="description" content="A fast, friendly introduction to the X++ programming language: printing, variables, lists, dicts, loops, functions, safe/fail error handling, builtins and run modes.">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
+  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
 </head>
 <body>
 
@@ -16,14 +17,16 @@
       <a class="brand" href="index.html">
         <img src="assets/img/xpp-logo.png" alt="X++ logo">
         <span>X<span class="plus">++</span></span>
-        <span class="ver">v0.5.0</span>
+        <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <a href="index.html">Home</a>
-        <a href="docs.html" class="active">Docs &amp; StdLibs</a>
-        <a href="examples.html">Examples</a>
-        <a href="playground.html">Playground</a>
-        <a href="feedback.html">Feedback</a>
+        <lg-navbar>
+          <a href="index.html">Home</a>
+          <a href="docs.html" class="active" aria-current="page">Docs &amp; StdLibs</a>
+          <a href="examples.html">Examples</a>
+          <a href="playground.html">Playground</a>
+          <a href="feedback.html">Feedback</a>
+        </lg-navbar>
       </nav>
       <div class="nav-cta">
         <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
@@ -44,7 +47,7 @@
     <div class="wrap">
       <div class="section-head" style="margin-bottom:34px">
         <span class="kicker">Documentation</span>
-        <h1>X++ v0.5.0 <span class="grad-text">Language &amp; Standard Libraries</span></h1>
+        <h1>X++ v0.5.2 <span class="grad-text">Language &amp; Standard Libraries</span></h1>
         <p class="lead">Complete documentation for the X++ syntax, the decentralized package manager (XPM), all 5 execution engines (RNMs), and all 34 built-in standard libraries.</p>
       </div>
 
@@ -567,7 +570,7 @@ xppvm zitr app.xp               # run with no Python at all</pre>
             <h4>Project</h4>
             <ul>
               <li><a href="https://github.com/aagastyaverma6-sys/XPP" target="_blank" rel="noopener">GitHub ↗</a></li>
-              <li><a href="https://github.com/aagastyaverma6-sys/XPP/blob/v0.5.0/RELEASE_NOTES_v0.5.0.md" target="_blank" rel="noopener">Release notes ↗</a></li>
+              <li><a href="https://github.com/aagastyaverma6-sys/XPP/blob/0.5.2/RELEASE_NOTES_v0.5.2.md" target="_blank" rel="noopener">Release notes ↗</a></li>
               <li><a href="https://github.com/aagastyaverma6-sys/XPP/issues" target="_blank" rel="noopener">Issues ↗</a></li>
               <li><a href="https://www.reddit.com/r/xpplang/" target="_blank" rel="noopener">r/xpplang ↗</a></li>
             </ul>
@@ -575,7 +578,7 @@ xppvm zitr app.xp               # run with no Python at all</pre>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>X++ v0.5.0 · GPL-3.0-or-later · Aagastya Verma / Atom Software</span>
+        <span>X++ v0.5.2 · GPL-3.0-or-later · Aagastya Verma / Atom Software</span>
         <span>Programming for everyone.</span>
       </div>
     </div>

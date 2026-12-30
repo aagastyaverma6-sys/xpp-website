@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>X++ (XPlusPlus) v0.5.0 — Programming For Everyone</title>
-  <meta name="description" content="X++ v0.5.0: Intent-driven programming language with strict pseudocode, native VM (ZITR/ZCOM/ZJIT), decentralized package manager (x install github.com/...), and 35 upgraded standard libraries.">
-  <meta property="og:title" content="X++ (XPlusPlus) v0.5.0 — Programming For Everyone">
-  <meta property="og:description" content="Same pseudocode. Same ease. Native VM + Decentralized Package Manager + 35 Upgraded Standard Libraries across Math, Web, GUI, Games, and System.">
+  <title>X++ (XPlusPlus) v0.5.2 — Programming For Everyone</title>
+  <meta name="description" content="X++ v0.5.2: Intent-driven programming language with strict pseudocode, native VM (ZITR/ZCOM/ZJIT), decentralized package manager (x install github.com/...), and 35 standard libraries.">
+  <meta property="og:title" content="X++ (XPlusPlus) v0.5.2 — Programming For Everyone">
+  <meta property="og:description" content="Same pseudocode. Same ease. Native VM + Decentralized Package Manager + 35 Standard Libraries across Math, Web, GUI, Games, and System.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
+  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
 </head>
 <body>
 
@@ -19,14 +20,16 @@
       <a class="brand" href="index.html">
         <img src="assets/img/xpp-logo.png" alt="X++ logo">
         <span>X<span class="plus">++</span></span>
-        <span class="ver">v0.5.0</span>
+        <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="docs.html">Docs &amp; StdLibs</a>
-        <a href="examples.html">Examples</a>
-        <a href="playground.html">Playground</a>
-        <a href="feedback.html">Feedback</a>
+        <lg-navbar>
+          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="docs.html">Docs &amp; StdLibs</a>
+          <a href="examples.html">Examples</a>
+          <a href="playground.html">Playground</a>
+          <a href="feedback.html">Feedback</a>
+        </lg-navbar>
       </nav>
       <div class="nav-cta">
         <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
@@ -51,9 +54,9 @@
         <div class="hero-grid">
           <div>
             <div class="hero-badges fade-up">
-              <span class="badge"><span class="dot green"></span>v0.5.0 Released</span>
+              <span class="badge"><span class="dot green"></span>v0.5.2 Released</span>
               <span class="badge"><span class="dot violet"></span>Package Manager (XPM)</span>
-              <span class="badge"><span class="dot cyan"></span>35 Upgraded Standard Libraries</span>
+              <span class="badge"><span class="dot cyan"></span>35 Standard Libraries</span>
             </div>
             <h1 class="fade-up d1">Pseudocode that<br><span class="grad-text">actually runs.</span></h1>
             <p class="lead fade-up d2">
@@ -250,10 +253,38 @@ Dot Product: 11</pre>
     <section class="section" id="install">
       <div class="wrap">
         <div class="section-head">
-          <span class="kicker">Get started</span>
+          <span class="kicker">Get started · v0.5.2</span>
           <h2>Download → unpack → setup → boom</h2>
-          <p class="lead">The setup script installs everything automatically: compiler, native VM, package manager, PATH, and OS file icons.</p>
+          <p class="lead">Download the v0.5.2 Windows installer or source archive, or clone the repo. Setup installs the compiler, native VM, package manager, PATH, and file icons.</p>
         </div>
+
+        <lg-panel class="lg-glass-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h3 style="margin-bottom:4px;">X++ v0.5.2 Release Assets</h3>
+              <p style="margin:0;color:var(--muted);font-size:0.95rem;">Direct downloads from GitHub Releases (<a href="https://github.com/aagastyaverma6-sys/XPP/releases/tag/v0.5.2" target="_blank" rel="noopener">v0.5.2</a>)</p>
+            </div>
+            <a class="btn small primary" href="https://github.com/aagastyaverma6-sys/XPP/releases/tag/v0.5.2" target="_blank" rel="noopener">View Release ↗</a>
+          </div>
+          <div class="release-downloads">
+            <a class="release-asset" href="https://github.com/aagastyaverma6-sys/XPP/releases/download/v0.5.2/setup.exe" target="_blank" rel="noopener">
+              <strong>setup.exe</strong>
+              <span>Windows setup program</span>
+            </a>
+            <a class="release-asset" href="https://github.com/aagastyaverma6-sys/XPP/releases/download/v0.5.2/xppvm.exe" target="_blank" rel="noopener">
+              <strong>xppvm.exe</strong>
+              <span>Windows native VM binary</span>
+            </a>
+            <a class="release-asset" href="https://github.com/aagastyaverma6-sys/XPP/releases/download/v0.5.2/XPP-v0.5.2-source.zip" target="_blank" rel="noopener">
+              <strong>XPP-v0.5.2-source.zip</strong>
+              <span>Full source code snapshot</span>
+            </a>
+            <a class="release-asset" href="https://github.com/aagastyaverma6-sys/XPP/releases/download/v0.5.2/xppvm-support.zip" target="_blank" rel="noopener">
+              <strong>xppvm-support.zip</strong>
+              <span>ZJIT runtime headers</span>
+            </a>
+          </div>
+        </lg-panel>
 
         <div data-tabs>
           <div class="tabs">
@@ -297,14 +328,14 @@ x run app.xp</pre>
     <!-- ============================================================== CTA -->
     <section class="section">
       <div class="wrap">
-        <div class="cta-band">
+        <lg-panel class="cta-band" style="display:block;">
           <h2>Ready to write pseudocode<br>that <span class="grad-text">ships</span>?</h2>
           <p>Try X++ right now in your browser with standard libraries loaded — zero setup required.</p>
           <div class="hero-actions">
             <a class="btn primary" href="playground.html">Open Web Playground</a>
             <a class="btn ghost" href="docs.html">Read StdLib Documentation</a>
           </div>
-        </div>
+        </lg-panel>
       </div>
     </section>
 
@@ -316,9 +347,9 @@ x run app.xp</pre>
         <div class="f-brand">
           <a class="brand" href="index.html">
             <img src="assets/img/xpp-logo.png" alt="X++ logo">
-            <span>X<span class="plus">++</span> <span style="font-weight:500;color:var(--muted)">v0.5.0</span></span>
+            <span>X<span class="plus">++</span> <span style="font-weight:500;color:var(--muted)">v0.5.2</span></span>
           </a>
-          <p>An intent-driven programming language by Aagastya Verma / Atom Software. Native VM, decentralized package management, and 35 upgraded standard libraries.</p>
+          <p>An intent-driven programming language by Aagastya Verma / Atom Software. Native VM, decentralized package management, and 35 standard libraries.</p>
         </div>
         <div class="footer-cols">
           <div>
@@ -335,7 +366,7 @@ x run app.xp</pre>
             <h4>Project</h4>
             <ul>
               <li><a href="https://github.com/aagastyaverma6-sys/XPP" target="_blank" rel="noopener">GitHub ↗</a></li>
-              <li><a href="https://github.com/aagastyaverma6-sys/XPP/blob/v0.5.0/RELEASE_NOTES_v0.5.0.md" target="_blank" rel="noopener">Release notes ↗</a></li>
+              <li><a href="https://github.com/aagastyaverma6-sys/XPP/blob/0.5.2/RELEASE_NOTES_v0.5.2.md" target="_blank" rel="noopener">Release notes ↗</a></li>
               <li><a href="https://github.com/aagastyaverma6-sys/XPP/issues" target="_blank" rel="noopener">Issues ↗</a></li>
               <li><a href="https://www.reddit.com/r/xpplang/" target="_blank" rel="noopener">r/xpplang ↗</a></li>
             </ul>
@@ -343,7 +374,7 @@ x run app.xp</pre>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>X++ v0.5.0 · GPL-3.0-or-later · Aagastya Verma / Atom Software</span>
+        <span>X++ v0.5.2 · GPL-3.0-or-later · Aagastya Verma / Atom Software</span>
         <span>Programming for everyone.</span>
       </div>
     </div>
