@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a14">
   <title>Examples — X++ (XPlusPlus)</title>
   <meta name="description" content="Copy-paste X++ example programs: hello world, fibonacci, fizzbuzz, prime sieve, word counting, safe/fail error handling, input games and more.">
+  <meta property="og:site_name" content="X++ (XPlusPlus)">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
-  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.3">
+  <script type="module" src="assets/vendor/liquid-glass/components.min.js?v=1.0.1"></script>
 </head>
-<body>
+<body data-lg-backdrop="#page-backdrop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap">
@@ -22,7 +27,7 @@
         <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <lg-navbar refraction="0">
+        <lg-navbar>
           <a href="index.html">Home</a>
           <a href="docs.html">Docs &amp; StdLibs</a>
           <a href="examples.html" class="active" aria-current="page">Examples</a>
@@ -47,14 +52,14 @@
     </div>
   </header>
 
-  <main class="section" style="padding-top:56px">
+  <main id="main" class="section" style="padding-top:56px">
     <div class="wrap">
             <div class="section-head" style="margin-bottom:20px">
         <span class="kicker">Copy · paste · run</span>
         <h1>110 Examples you can <span class="grad-text">steal &amp; run</span></h1>
         <p class="lead">Every snippet below is real, tested X++ v0.5.2 — verified across all 5 RNMs (XCOM, XITR, ZCOM, ZITR, ZJIT) and 35 Standard Libraries. Hit <b>▶ playground</b> to run in-browser, or copy and run with <span class="code-inline">x run examples/...</span>.</p>
         <div style="margin-top:20px;max-width:640px;">
-          <input type="text" id="ex-search" placeholder="Search 110 examples by lib (mathX, GameX, Xnum, os, sqlite3...), title, or keyword..." style="width:100%;padding:12px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card-bg, #161b22);color:var(--text, #fff);font-size:15px;box-sizing:border-box;">
+          <input type="text" id="ex-search" class="ex-search" placeholder="Search 110 examples by lib (mathX, GameX, Xnum, os, sqlite3...), title, or keyword..." style="width:100%;box-sizing:border-box;" aria-label="Search examples">
         </div>
       </div>
 
@@ -3054,7 +3059,7 @@ out TerminX.bold(&quot;=== Full-Stack Pipeline Complete ===&quot;)</pre>
             <h4>Site</h4>
             <ul>
               <li><a href="index.html">Home</a></li>
-              <li><a href="docs.html">Learn</a></li>
+              <li><a href="docs.html">Docs &amp; StdLibs</a></li>
               <li><a href="examples.html">Examples</a></li>
               <li><a href="playground.html">Playground</a></li>
               <li><a href="feedback.html">Feedback</a></li>
@@ -3078,24 +3083,7 @@ out TerminX.bold(&quot;=== Full-Stack Pipeline Complete ===&quot;)</pre>
     </div>
   </footer>
 
-  <script src="assets/js/highlight.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script>
-    /* example filtering */
-    (function () {
-      var btns = document.querySelectorAll('#ex-filters .tab');
-      var cards = document.querySelectorAll('#ex-grid .example-card');
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          btns.forEach(function (x) { x.classList.toggle('active', x === b); });
-          var f = b.getAttribute('data-filter');
-          cards.forEach(function (c) {
-            var tags = c.getAttribute('data-tags') || '';
-            c.style.display = (f === 'all' || tags.indexOf(f) !== -1) ? '' : 'none';
-          });
-        });
-      });
-    })();
-  </script>
+  <script src="assets/js/highlight.js?v=0.5.3"></script>
+  <script src="assets/js/main.js?v=0.5.3"></script>
 </body>
 </html>

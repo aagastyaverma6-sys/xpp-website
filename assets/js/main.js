@@ -15,8 +15,15 @@
   window.XPP_setTheme = function (t) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('xpp-theme', t); } catch (e) { }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0b0a14' : '#f6f5fb');
     document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
       b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+    /* The glass engine snapshots the backdrop's computed background when a
+       surface attaches; theme tokens change that background, so re-seat. */
+    document.querySelectorAll('lg-panel, lg-segmented, lg-navbar, lg-dock, lg-menubar').forEach((el) => {
+      if (typeof el.detach === 'function' && typeof el.attach === 'function') { el.detach(); el.attach(); }
     });
   };
 
@@ -33,9 +40,27 @@
     const burger = document.querySelector('[data-nav-burger]');
     const links = document.querySelector('.nav-links');
     if (burger && links) {
-      burger.addEventListener('click', function () { links.classList.toggle('open'); });
+      const setOpen = function (open) {
+        links.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      };
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-controls', 'nav-links');
+      burger.addEventListener('click', function () {
+        setOpen(!links.classList.contains('open'));
+      });
       links.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') links.classList.remove('open');
+        if (e.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && links.classList.contains('open')) {
+          setOpen(false);
+          burger.focus();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (links.classList.contains('open') && !e.target.closest('.nav')) setOpen(false);
       });
     }
 
@@ -75,7 +100,7 @@
         const prev = btn.textContent;
         btn.textContent = 'copied ✓';
         btn.classList.add('done');
-        import('https://liquidglass.dev/lib/components.min.js')
+        import('../vendor/liquid-glass/components.min.js')
           .then(function (m) { if (m && m.toast) m.toast('Copied to clipboard', { icon: 'check', duration: 1800 }); })
           .catch(function () {});
         setTimeout(function () { btn.textContent = prev; btn.classList.remove('done'); }, 1600);
@@ -168,10 +193,13 @@
       const cards = document.querySelectorAll('.example-card');
 
       cards.forEach((card) => {
-        const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+        /* data-tags is a space-separated token list; match whole tokens so
+           "math" does not also match the "mathx" library tag (and "web"
+           does not match "xwview"/"webview"). */
+        const tagList = (card.getAttribute('data-tags') || '').toLowerCase().split(/\s+/);
         const text = card.textContent.toLowerCase();
-        const matchesFilter = (filter === 'all' || tags.includes(filter));
-        const matchesQuery = (!q || text.includes(q) || tags.includes(q));
+        const matchesFilter = (filter === 'all' || tagList.includes(filter));
+        const matchesQuery = (!q || text.includes(q) || tagList.some((t) => t.includes(q)));
         card.style.display = (matchesFilter && matchesQuery) ? '' : 'none';
       });
     }

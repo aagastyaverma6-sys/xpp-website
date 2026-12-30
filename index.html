@@ -3,17 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a14">
   <title>X++ (XPlusPlus) v0.5.2 — Programming For Everyone</title>
   <meta name="description" content="X++ v0.5.2: Intent-driven programming language with strict pseudocode, native VM (ZITR/ZCOM/ZJIT), decentralized package manager (x install github.com/...), and 35 standard libraries.">
   <meta property="og:title" content="X++ (XPlusPlus) v0.5.2 — Programming For Everyone">
   <meta property="og:description" content="Same pseudocode. Same ease. Native VM + Decentralized Package Manager + 35 Standard Libraries across Math, Web, GUI, Games, and System.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="X++ (XPlusPlus)">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=0.5.2">
-  <script type="module" src="https://liquidglass.dev/lib/components.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=0.5.3">
+  <script type="module" src="assets/vendor/liquid-glass/components.min.js?v=1.0.1"></script>
 </head>
-<body>
+<body data-lg-backdrop="#page-backdrop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-backdrop" id="page-backdrop" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="wrap">
@@ -25,7 +30,7 @@
         <span class="ver">v0.5.2</span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <lg-navbar refraction="0">
+        <lg-navbar>
           <a href="index.html" class="active" aria-current="page">Home</a>
           <a href="docs.html">Docs &amp; StdLibs</a>
           <a href="examples.html">Examples</a>
@@ -50,7 +55,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- ============================================================ hero -->
     <section class="hero">
@@ -384,7 +389,7 @@ x run app.xp</pre>
     </div>
   </footer>
 
-  <script src="assets/js/highlight.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/highlight.js?v=0.5.3"></script>
+  <script src="assets/js/main.js?v=0.5.3"></script>
 </body>
 </html>
